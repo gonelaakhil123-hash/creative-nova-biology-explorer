@@ -1,0 +1,281 @@
+/* ===========================
+   GOOGLE FONT & RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#050816;
+    color:white;
+    line-height:1.6;
+}
+
+/* ===========================
+   NAVIGATION BAR
+=========================== */
+
+.navbar{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:25px 8%;
+
+    position:fixed;
+
+    width:100%;
+
+    top:0;
+
+    background:rgba(5,8,22,0.85);
+
+    backdrop-filter:blur(12px);
+
+    z-index:1000;
+
+}
+
+.logo{
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:#7B8CFF;
+
+}
+
+.nav-links{
+
+    display:flex;
+
+    list-style:none;
+
+    gap:40px;
+
+}
+
+.nav-links a{
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+    font-weight:500;
+
+}
+
+.nav-links a:hover{
+
+    color:#6EC5FF;
+
+}
+
+/* ===========================
+   HERO SECTION
+=========================== */
+
+.hero{
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:0 10%;
+
+    background:
+    radial-gradient(circle at top,#18274d,#050816);
+
+}
+
+.hero-content h1{
+
+    font-size:60px;
+
+    margin-bottom:20px;
+
+}
+
+.hero-content p{
+
+    font-size:20px;
+
+    max-width:700px;
+
+    margin:auto;
+
+    color:#d0d0d0;
+
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+.btn{
+
+    display:inline-block;
+
+    margin-top:40px;
+
+    padding:15px 40px;
+
+    border-radius:50px;
+
+    text-decoration:none;
+
+    background:#6B5BFF;
+
+    color:white;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.btn:hover{
+
+    background:#4b39f5;
+
+    transform:translateY(-3px);
+
+}
+
+/* ===========================
+   SECTIONS
+=========================== */
+
+section{
+
+    padding:100px 10%;
+
+}
+
+section h2{
+
+    font-size:42px;
+
+    margin-bottom:40px;
+
+}
+
+/* ===========================
+   VIEWER PLACEHOLDER
+=========================== */
+
+.viewer-placeholder{
+
+    height:500px;
+
+    border:2px dashed #6B5BFF;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:20px;
+
+    color:#9ba8ff;
+
+    font-size:28px;
+
+}
+
+/* ===========================
+   CATEGORY CARDS
+=========================== */
+
+.card-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:25px;
+
+}
+
+.card{
+
+    background:#111827;
+
+    padding:40px;
+
+    border-radius:18px;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    background:#202d52;
+
+    transform:translateY(-8px);
+
+}
+
+/* ===========================
+   ABOUT
+=========================== */
+
+.about p{
+
+    max-width:900px;
+
+    font-size:19px;
+
+    color:#d2d2d2;
+
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer{
+
+    background:#03050f;
+
+    text-align:center;
+
+    padding:60px;
+
+}
+
+footer h3{
+
+    font-size:30px;
+
+    margin-bottom:15px;
+
+}
+
+footer p{
+
+    color:#bbbbbb;
+
+    margin:8px;
+
+}

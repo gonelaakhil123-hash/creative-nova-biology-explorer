@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Creative Nova Explorer</title>
+
+    <link rel="stylesheet" href="css/explorer.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Google Model Viewer -->
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+</head>
+
+<body>
+    <canvas id="particles"></canvas>
+
+<header class="header">
+
+    <div class="logo">
+        Creative Nova
+    </div>
+
+    <input
+        type="text"
+        id="search"
+        class="search-bar"
+        placeholder="Search Biology Models..."
+        aria-label="Search Biology Models">
+
+</header>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+<h2>Biology Explorer</h2>
+
+<div id="model-list">
+
+<div class="model-card active" onclick="loadModel('plant',this)">
+
+<h3>🌱 Plant Cell</h3>
+
+<p>Eukaryotic Cell</p>
+
+<span>View Model →</span>
+
+</div>
+
+<div class="model-card" onclick="loadModel('wbc',this)">
+
+<h3>⚪ White Blood Cell</h3>
+
+<p>Immune System</p>
+
+<span>View Model →</span>
+
+</div>
+
+<div class="model-card" onclick="loadModel('neuron',this)">
+
+<h3>🧠 Neuron</h3>
+
+<p>Nervous System</p>
+
+<span>View Model →</span>
+
+</div>
+
+<div class="model-card" onclick="loadModel('bacteria',this)">
+
+<h3>🦠 Bacteria Cell</h3>
+
+<p>Prokaryotic Organism</p>
+
+<span>View Model →</span>
+
+</div>
+
+</div>
+
+<div id="noResults">
+
+    <h3>No models found</h3>
+
+    <p>Try another search term.</p>
+
+</div>
+
+</aside>
+
+
+    <!-- CENTER -->
+
+    <main class="viewer">
+
+        <h1 id="viewer-heading">
+            Plant Cell
+        </h1>
+
+        <div class="viewer-box">
+
+    <div id="loadingOverlay" class="loading-overlay">
+
+        <div class="loader"></div>
+
+        <p id="loadingText">
+            Loading Model...
+        </p>
+
+        <span id="loadingSubtext">
+            Preparing 3D Model
+        </span>
+
+        <div class="loading-dots">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </div>
+
+    </div>
+
+        <div class="viewer-controls">
+
+           <button
+               id="resetBtn"
+               class="viewer-btn"
+               title="Reset Camera"
+               aria-label="Reset Camera">
+               ↺
+           </button>
+
+            <button
+                id="fullscreenBtn"
+                class="viewer-btn"
+                title="Fullscreen"
+                aria-label="Toggle Fullscreen">
+                ⤢
+            </button>
+
+        </div>
+
+            <model-viewer
+
+                id="viewer"
+
+                src="models/plant-cell.glb"
+
+                alt="Plant Cell"
+
+                camera-controls
+
+                auto-rotate
+
+                auto-rotate-delay="0"
+
+                shadow-intensity="1"
+
+                exposure="1"
+
+                interaction-prompt="auto"
+
+                touch-action="pan-y"
+
+                style="width:100%;height:100%;background:transparent;">
+
+                <button
+                    class="hotspot"
+                    slot="hotspot-nucleus"
+                    data-position="0m 0.05m 0.02m"
+                    data-normal="0m 1m 0m"
+                    data-part="nucleus">
+
+                    <span class="hotspot-label" id="hotspotLabel">
+                        Nucleus
+                    </span>
+
+                </button>
+
+            </model-viewer>
+
+        </div>
+
+    </main>
+
+    <!-- RIGHT PANEL -->
+
+    <aside class="info-panel">
+
+        <h2 id="model-title">🌱 Plant Cell</h2>
+
+        <div class="info-section">
+
+            <h3>📖 Overview</h3>
+
+            <p id="model-description">
+
+                Plant cells are the structural and functional units of plants.
+                They contain chloroplasts which perform photosynthesis.
+
+            </p>
+
+        </div>
+
+        <div class="info-section">
+
+            <h3>⭐ Key Facts</h3>
+
+            <ul id="model-facts">
+
+                <li>Contains chloroplasts.</li>
+                <li>Rigid cell wall.</li>
+                <li>Large central vacuole.</li>
+
+            </ul>
+
+        </div>
+
+        <div class="info-section">
+
+            <h3>💡 Did You Know?</h3>
+
+            <p id="model-extra">
+
+               Plants produce oxygen through photosynthesis, making life on Earth possible.
+
+            </p>
+
+        </div>
+
+    </aside>
+
+</div>
+
+<script src="js/explorer.js"></script>
+<script src="js/particles.js"></script>
+
+</body>
+
+</html>
