@@ -310,7 +310,11 @@ fullscreenBtn.addEventListener("click",()=>{
 
     if(!document.fullscreenElement){
 
-        viewerBox.requestFullscreen();
+        if (viewerBox.requestFullscreen) {
+            viewerBox.requestFullscreen();
+        } else if (viewerBox.webkitRequestFullscreen) {
+            viewerBox.webkitRequestFullscreen();
+}
 
     }
 

@@ -100,6 +100,7 @@ body{
     grid-template-columns:270px minmax(0,1fr) 330px;
 
     height:calc(100vh - 75px);
+    height:calc(100dvh - 75px);
     padding-bottom:20px;
 
     overflow:hidden;
@@ -125,6 +126,8 @@ body{
     border-right:1px solid rgba(255,255,255,.08);
 
     overflow-y:auto;
+
+    -webkit-overflow-scrolling:touch;
 
 }
 
@@ -190,6 +193,8 @@ body{
 
     padding:30px 35px;
 
+    min-width:0;
+
 }
 
 .viewer h1{
@@ -211,6 +216,7 @@ body{
     width:100%;
 
     height:calc(100vh - 155px);
+    height:calc(100dvh - 155px);
     
     min-height:450px;
 
@@ -251,6 +257,12 @@ model-viewer{
     border-left:1px solid rgba(255,255,255,.08);
 
     overflow-y:auto;
+
+    overflow-wrap:break-word;
+
+    word-wrap:break-word;
+
+    -webkit-overflow-scrolling:touch;
 
 }
 
@@ -374,45 +386,21 @@ width:180px;
 
 }
 
-.container{
-
-grid-template-columns:1fr;
-
-}
-
-.sidebar{
-
-display:none;
-
-}
-
-.viewer{
-
-padding:15px;
-
-}
-
-.viewer-box{
-
-height:500px;
-
-}
-
 }
 
 #particles{
 
-position:fixed;
+    position:fixed;
 
-left:0;
+    inset:0;
 
-top:0;
+    width:100%;
 
-width:100%;
+    height:100%;
 
-height:100%;
+    pointer-events:none;
 
-z-index:-1;
+    z-index:-1;
 
 }
 
@@ -580,6 +568,11 @@ font-weight:600;
 
     transition:opacity .35s ease, visibility .35s ease;
 
+    pointer-events:none;
+
+    user-select:none;
+    -webkit-user-select:none;
+
 }
 
 .loading-overlay.show{
@@ -587,6 +580,8 @@ font-weight:600;
     opacity:1;
 
     visibility:visible;
+
+    pointer-events:auto;
 
 }
 
@@ -1214,5 +1209,369 @@ model-viewer.fade-in{
         opacity:1;
 
     }
+
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN (v1.1)
+========================================== */
+
+/* ---------- Large Laptops ---------- */
+
+@media (max-width:1400px){
+
+.container{
+
+    grid-template-columns:260px 1fr 340px;
+
+}
+
+.viewer{
+
+    padding:25px;
+
+}
+
+.viewer h1{
+
+    font-size:36px;
+
+}
+
+}
+
+
+/* ---------- Tablets ---------- */
+
+@media (max-width:1024px){
+
+.container{
+
+    grid-template-columns:220px 1fr;
+
+}
+
+.info-panel{
+
+    grid-column:1/-1;
+
+    margin:20px;
+
+    border-radius:20px;
+
+    padding:28px;
+
+}
+
+.viewer-box{
+
+    height:65vh;
+
+    min-height:420px;
+
+}
+
+.viewer{
+
+    padding:20px;
+
+}
+
+.viewer h1{
+
+    font-size:32px;
+
+}
+
+.sidebar{
+
+    padding:24px;
+
+}
+
+.model-card{
+
+    padding:16px;
+
+}
+
+.info-panel h2{
+
+    font-size:26px;
+
+}
+
+.info-panel h3{
+
+    font-size:22px;
+
+}
+
+.info-panel p,
+.info-panel li{
+
+    font-size:15px;
+
+    line-height:1.7;
+
+}
+
+}
+
+
+/* ---------- Mobile ---------- */
+
+@media (max-width:768px){
+
+.header{
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:14px;
+
+    height:auto;
+
+    padding:18px;
+
+}
+
+.logo{
+
+    text-align:center;
+
+    font-size:26px;
+
+}
+
+.search-bar{
+
+    width:100%;
+
+    max-width:100%;
+
+    font-size:15px;
+
+}
+
+.container{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.sidebar{
+
+    width:100%;
+
+    height:auto;
+
+    border-radius:0 0 20px 20px;
+
+}
+
+.viewer{
+
+    padding:18px;
+
+    width:100%;
+
+}
+
+.viewer h1{
+
+    font-size:28px;
+
+    text-align:center;
+
+    line-height:1.2;
+
+    margin-bottom:18px;
+
+}
+
+.viewer-box{
+
+    width:100%;
+
+    height:55vh;
+
+    min-height:320px;
+
+    border-radius:18px;
+
+}
+
+.info-panel{
+
+    margin:18px;
+
+    padding:22px;
+
+}
+
+.model-card{
+
+    padding:14px;
+
+}
+
+.viewer-controls{
+
+    gap:12px;
+
+}
+
+.viewer-btn{
+
+    width:50px;
+
+    height:50px;
+
+    font-size:20px;
+
+}
+
+.model-card{
+
+    min-height:72px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+}
+
+.viewer-btn{
+
+    touch-action:manipulation;
+
+}
+
+.hotspot{
+
+    padding:12px;
+
+}
+
+.hotspot-label{
+
+    font-size:14px;
+
+}
+
+}
+
+
+/* ---------- Small Phones ---------- */
+
+@media (max-width:480px){
+
+.header{
+
+    padding:16px;
+
+}
+
+.logo{
+
+    font-size:22px;
+
+}
+
+.search-bar{
+
+    padding:12px 16px;
+
+    font-size:14px;
+
+}
+
+.viewer{
+
+    padding:15px;
+
+}
+
+.viewer h1{
+
+    font-size:24px;
+
+}
+
+.viewer-box{
+
+    width:100%;
+
+    height:42vh;
+
+    min-height:280px;
+
+}
+
+.info-panel{
+
+    margin:15px;
+
+    padding:18px;
+
+}
+
+.info-panel h2{
+
+    font-size:22px;
+
+}
+
+.info-panel p{
+
+    font-size:15px;
+
+    line-height:1.7;
+
+}
+
+.model-card h3{
+
+    font-size:17px;
+
+}
+
+.viewer-btn{
+
+    width:46px;
+
+    height:46px;
+
+}
+
+}
+
+.hotspot{
+
+    padding:10px;
+
+}
+
+.hotspot-label{
+
+    font-size:13px;
+
+    max-width:100px;
+
+}
+
+.viewer-controls{
+
+    top:14px;
+
+    right:14px;
 
 }
