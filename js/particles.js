@@ -1,64 +1,66 @@
 const canvas = document.getElementById("particles");
-
 const ctx = canvas.getContext("2d");
 
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 
-let particles=[];
+// Use fewer particles on smaller screens
+const particleCount = window.innerWidth <= 768 ? 30 : 120;
 
-for(let i=0;i<120;i++){
+let particles = [];
 
-particles.push({
+for (let i = 0; i < particleCount; i++) {
 
-x:Math.random()*canvas.width,
-
-y:Math.random()*canvas.height,
-
-r:Math.random()*2+1,
-
-dx:(Math.random()-0.5)*0.4,
-
-dy:(Math.random()-0.5)*0.4
-
-});
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 1,
+        dx: (Math.random() - 0.5) * 0.4,
+        dy: (Math.random() - 0.5) * 0.4
+    });
 
 }
 
-function animate(){
+let animationId;
+let animationPaused = false;
 
-ctx.clearRect(0,0,canvas.width,canvas.height);
+function animate() {
 
-particles.forEach(p=>{
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-ctx.beginPath();
+    particles.forEach(p => {
 
-ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(120,170,255,.8)";
+        ctx.fill();
 
-ctx.fillStyle="rgba(120,170,255,.8)";
+        p.x += p.dx;
+        p.y += p.dy;
 
-ctx.fill();
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
 
-p.x+=p.dx;
+    });
 
-p.y+=p.dy;
-
-if(p.x<0||p.x>canvas.width)p.dx*=-1;
-
-if(p.y<0||p.y>canvas.height)p.dy*=-1;
-
-});
-
-requestAnimationFrame(animate);
+    if (!animationPaused) {
+    animationId = requestAnimationFrame(animate);
+}
 
 }
 
 animate();
 
-window.addEventListener("resize",()=>{
+document.addEventListener("visibilitychange", () => {
 
-canvas.width=window.innerWidth;
+    if (document.hidden) {
 
-canvas.height=window.innerHeight;
+        cancelAnimationFrame(animationId);
+
+    } else {
+
+        animate();
+
+    }
 
 });

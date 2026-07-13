@@ -236,6 +236,14 @@ model-viewer{
 
     height:100%;
 
+    touch-action: none;
+
+    overscroll-behavior:contain;
+
+    -webkit-user-select:none;
+
+    user-select:none;
+
 }
 
 /* ==========================================
@@ -338,55 +346,6 @@ model-viewer{
    RESPONSIVE
 ========================================== */
 
-@media(max-width:1100px){
-
-.container{
-
-grid-template-columns:220px 1fr;
-
-}
-
-.info-panel{
-
-    margin:20px;
-
-    border-radius:24px;
-
-    background:rgba(20,30,55,.55);
-
-    backdrop-filter:blur(20px);
-
-    -webkit-backdrop-filter:blur(20px);
-
-    border:1px solid rgba(255,255,255,.08);
-
-    box-shadow:0 15px 45px rgba(0,0,0,.35);
-
-    padding:30px;
-
-    overflow-y:auto;
-
-}
-
-
-}
-
-
-@media(max-width:768px){
-
-.header{
-
-padding:20px;
-
-}
-
-.search-bar{
-
-width:180px;
-
-}
-
-}
 
 #particles{
 
@@ -1245,35 +1204,63 @@ model-viewer.fade-in{
 
 @media (max-width:1024px){
 
+body{
+
+    overflow-y:auto;
+
+    overflow-x:hidden;
+
+}
+
 .container{
 
-    grid-template-columns:220px 1fr;
+    display:flex;
+
+    flex-direction:column;
+
+    height:auto;
+
+    min-height:calc(100dvh - 75px);
+
+    overflow:visible;
+
+    padding-bottom:24px;
 
 }
 
 .info-panel{
 
-    grid-column:1/-1;
+    width:100%;
 
     margin:20px;
 
-    border-radius:20px;
-
     padding:28px;
+
+    height:auto;
+
+    max-height:none;
+
+    overflow:visible;
 
 }
 
 .viewer-box{
 
-    height:65vh;
+    height:60vh;
 
-    min-height:420px;
+    min-height:360px;
+
+    max-height:500px;
 
 }
 
 .viewer{
 
     padding:20px;
+
+    height:auto;
+
+    min-width:0;
 
 }
 
@@ -1286,6 +1273,10 @@ model-viewer.fade-in{
 .sidebar{
 
     padding:24px;
+
+    max-height:none;
+    
+    overflow:visible;
 
 }
 
@@ -1316,12 +1307,32 @@ model-viewer.fade-in{
 
 }
 
+.sidebar{
+
+    width:100%;
+
+    height:auto;
+
+    max-height:none;
+
+    overflow:visible;
+
+ }
+
 }
 
 
 /* ---------- Mobile ---------- */
 
 @media (max-width:768px){
+
+body{
+
+    overflow-y:auto;
+
+    overflow-x:hidden;
+
+}
 
 .header{
 
@@ -1363,6 +1374,14 @@ model-viewer.fade-in{
 
     flex-direction:column;
 
+    height:auto;
+
+    min-height:calc(100dvh - 75px);
+
+    overflow:visible;
+
+    padding-bottom:20px;
+
 }
 
 .sidebar{
@@ -1370,6 +1389,10 @@ model-viewer.fade-in{
     width:100%;
 
     height:auto;
+
+    max-height:none;
+
+    overflow:visible;
 
     border-radius:0 0 20px 20px;
 
@@ -1380,6 +1403,10 @@ model-viewer.fade-in{
     padding:18px;
 
     width:100%;
+
+    height:auto;
+    
+    min-width:0;
 
 }
 
@@ -1399,9 +1426,11 @@ model-viewer.fade-in{
 
     width:100%;
 
-    height:55vh;
+    height:50vh;
 
-    min-height:320px;
+    min-height:300px;
+
+    max-height:420px;
 
     border-radius:18px;
 
@@ -1409,9 +1438,17 @@ model-viewer.fade-in{
 
 .info-panel{
 
+    width:100%;
+
     margin:18px;
 
     padding:22px;
+
+    height:auto;
+
+    max-height:none;
+
+    overflow:visible;
 
 }
 

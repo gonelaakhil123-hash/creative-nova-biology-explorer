@@ -20,9 +20,50 @@ const hotspot = document.querySelector(".hotspot");
 const hotspotLabel = document.getElementById("hotspotLabel");
 const noResults = document.getElementById("noResults");
 
+// ======================================
+// MOBILE TOUCH HANDLING
+// ======================================
 
-let defaultCameraOrbit = "";
-let defaultCameraTarget = "";
+function disablePageScroll() {
+
+    document.body.style.overflow = "hidden";
+
+}
+
+function enablePageScroll() {
+
+    if (window.innerWidth <= 1024) {
+
+        document.body.style.overflowY = "auto";
+        document.body.style.overflowX = "hidden";
+
+    } else {
+
+        document.body.style.overflow = "hidden";
+
+    }
+
+}
+
+viewer.addEventListener(
+    "touchstart",
+    disablePageScroll,
+    { passive: true }
+);
+
+viewer.addEventListener(
+    "touchend",
+    enablePageScroll,
+    { passive: true }
+);
+
+viewer.addEventListener(
+    "touchcancel",
+    enablePageScroll,
+    { passive: true }
+);
+
+const defaultCameras = {};
 let currentModel = "plant";
 
 // ======================================
@@ -223,8 +264,11 @@ function loadModel(modelName, element){
 
     setTimeout(() => {
 
-        viewer.src = model.file;
-        viewer.alt = model.title;
+         // Reset camera to its declared default before loading a new model
+         viewer.cameraOrbit = "0deg 75deg auto";
+
+    viewer.src = model.file;
+    viewer.alt = model.title;
 
     }, 200);
 
@@ -357,7 +401,7 @@ viewer.addEventListener("load", () => {
 
         viewer.classList.remove("fade-in");
 
-    },300);
+    }, 300);
 
     defaultCameraOrbit = viewer.getCameraOrbit();
     defaultCameraTarget = viewer.cameraTarget;
